@@ -1,0 +1,82 @@
+<resources>
+    <string name="app_name">partnerkinapp</string>
+    
+    <string name="conferences_title">Конференции</string>
+    <string name="error_unknown">Unknown error</string>
+    <string name="button_retry">Повторить</string>
+    <string name="back">Back</string>
+    
+    <string name="status_cancelled">Отменено</string>
+    <string name="format_online">Онлайн</string>
+    
+    <string name="button_register">Зарегистрироваться</string>
+    <string name="related_events_title">Связанные события</string>
+    <string name="about_event_title">О событии</string>
+    <string name="key_opportunities_title">Ключевые возможности, которые предоставляет %s:</string>
+    <string name="key_opportunities_text">• программа, нацеленная на удовлетворение ваших потребностей и интересов;\n• лучшие спикеры — знания и опыт экспертов помогут погрузиться глубже;\n• глобальная аудитория — взаимодействие с участниками мероприятия;\n• общественные мероприятия — участие в демонстрационном дне и мастер-классах.</string>
+    <string name="useful_for_title">Кому будет полезна %s:</string>
+    <string name="useful_for_text">• разработчики и программисты, интересующиеся технологиями;\n• предприниматели, исследующие возможности в своей области;\n• инвесторы, ищущие новые перспективы в индустрии;\n• активисты, стремящиеся к развитию профессионального сообщества.</string>
+    <string name="invitation_text">Приглашаем вас присоединиться к %s и стать частью коллективного стремления реализовать потенциал индустрии!</string>
+    <string name="badge_new">New</string>
+    
+    <string name="month_jan_short">JAN</string>
+    <string name="month_feb_short">FEB</string>
+    <string name="month_mar_short">MAR</string>
+    <string name="month_apr_short">APR</string>
+    <string name="month_may_short">MAY</string>
+    <string name="month_jun_short">JUN</string>
+    <string name="month_jul_short">JUL</string>
+    <string name="month_aug_short">AUG</string>
+    <string name="month_sep_short">SEP</string>
+    <string name="month_oct_short">OCT</string>
+    <string name="month_nov_short">NOV</string>
+    <string name="month_dec_short">DEC</string>
+    
+    <string name="month_january">Январь</string>
+    <string name="month_february">Февраль</string>
+    <string name="month_march">Март</string>
+    <string name="month_april">Апрель</string>
+    <string name="month_may">Май</string>
+    <string name="month_june">Июнь</string>
+    <string name="month_july">Июль</string>
+    <string name="month_august">Август</string>
+    <string name="month_september">Сентябрь</string>
+    <string name="month_october">Октябрь</string>
+    <string name="month_november">Ноябрь</string>
+    <string name="month_december">Декабрь</string>
+    
+    <string name="placeholder_event_1">ЛАС-ВЕГАС ЯНВ \'24</string>
+    <string name="placeholder_event_2">ЛАС-ВЕГАС ЯНВ \'23</string>
+    <string name="placeholder_rating_1">5</string>
+    <string name="placeholder_rating_2">8.3</string>
+    
+    <string-array name="months_short">
+        <item>@string/month_jan_short</item>
+        <item>@string/month_feb_short</item>
+        <item>@string/month_mar_short</item>
+        <item>@string/month_apr_short</item>
+        <item>@string/month_may_short</item>
+        <item>@string/month_jun_short</item>
+        <item>@string/month_jul_short</item>
+        <item>@string/month_aug_short</item>
+        <item>@string/month_sep_short</item>
+        <item>@string/month_oct_short</item>
+        <item>@string/month_nov_short</item>
+        <item>@string/month_dec_short</item>
+    </string-array>
+    
+    <string-array name="months_russian">
+        <item>@string/month_january</item>
+        <item>@string/month_february</item>
+        <item>@string/month_march</item>
+        <item>@string/month_april</item>
+        <item>@string/month_may</item>
+        <item>@string/month_june</item>
+        <item>@string/month_july</item>
+        <item>@string/month_august</item>
+        <item>@string/month_september</item>
+        <item>@string/month_october</item>
+        <item>@string/month_november</item>
+        <item>@string/month_december</item>
+    </string-array>
+</resources>
