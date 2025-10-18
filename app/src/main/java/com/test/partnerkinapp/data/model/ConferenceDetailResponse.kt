@@ -1,5 +1,6 @@
 package com.test.partnerkinapp.data.model
 
+import androidx.compose.runtime.Immutable
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -9,6 +10,7 @@ data class ConferenceDetailResponse(
     @SerialName("data") val data: ConferenceDetail
 )
 
+@Immutable
 @Serializable
 data class ConferenceDetail(
     @SerialName("id") val id: Int,

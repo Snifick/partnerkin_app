@@ -1,9 +1,11 @@
 package com.test.partnerkinapp.presentation.screens.detail
 
+import androidx.compose.runtime.Immutable
 import com.test.partnerkinapp.data.model.ConferenceDetail
 
 object ConferenceDetailContract {
     
+    @Immutable
     data class State(
         val isLoading: Boolean = false,
         val conference: ConferenceDetail? = null,

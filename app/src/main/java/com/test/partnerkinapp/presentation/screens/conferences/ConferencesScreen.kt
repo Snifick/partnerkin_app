@@ -2,8 +2,6 @@ package com.test.partnerkinapp.presentation.screens.conferences
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,8 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,15 +27,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.test.partnerkinapp.data.model.ConferenceItem
 import com.test.partnerkinapp.presentation.components.ConferenceCard
+import com.test.partnerkinapp.presentation.components.ErrorState
+import com.test.partnerkinapp.presentation.components.LoadingState
 import com.test.partnerkinapp.presentation.util.DateUtils
 import com.test.partnerkinapp.ui.theme.Background
 import com.test.partnerkinapp.ui.theme.TextPrimary
-import com.test.partnerkinapp.ui.theme.TextSecondary
 import org.koin.androidx.compose.koinViewModel
 import com.test.partnerkinapp.R
 
@@ -52,6 +47,8 @@ fun ConferencesScreen(
     val state by viewModel.state.collectAsState()
     
     LaunchedEffect(Unit) {
+        viewModel.handleEvent(ConferencesContract.Event.LoadConferences)
+        
         viewModel.effect.collect { effect ->
             when (effect) {
                 is ConferencesContract.Effect.NavigateToDetail -> {
@@ -77,10 +74,8 @@ fun ConferencesScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.conferences_title),
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = TextPrimary,
-                            lineHeight = 25.sp
+                            style = MaterialTheme.typography.titleLarge,
+                            color = TextPrimary
                         )
                     }
                 },
@@ -104,34 +99,16 @@ fun ConferencesScreen(
         ) {
             when {
                 state.isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
-                    }
+                    LoadingState()
                 }
                 
                 state.error != null -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            Text(
-                                text = state.error ?: stringResource(R.string.error_unknown),
-                                color = MaterialTheme.colorScheme.error
-                            )
-                            Button(onClick = {
-                                viewModel.handleEvent(ConferencesContract.Event.Retry)
-                            }) {
-                                Text(stringResource(R.string.button_retry))
-                            }
+                    ErrorState(
+                        message = state.error,
+                        onRetry = {
+                            viewModel.handleEvent(ConferencesContract.Event.Retry)
                         }
-                    }
+                    )
                 }
                 
                 else -> {
@@ -168,10 +145,8 @@ private fun ConferencesList(
                 if (monthYear.isNotEmpty()) {
                     Text(
                         text = monthYear,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.headlineMedium,
                         color = TextPrimary,
-                        lineHeight = 25.sp,
                         modifier = Modifier.padding(start = 20.dp,
                             top = 12.dp, bottom = 4.dp)
                     )

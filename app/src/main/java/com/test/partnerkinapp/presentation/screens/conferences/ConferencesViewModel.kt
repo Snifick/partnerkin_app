@@ -1,5 +1,6 @@
 package com.test.partnerkinapp.presentation.screens.conferences
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.test.partnerkinapp.domain.usecase.GetConferencesUseCase
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class ConferencesViewModel(
+    private val savedStateHandle: SavedStateHandle,
     private val getConferencesUseCase: GetConferencesUseCase
 ) : ViewModel() {
     
@@ -22,16 +24,30 @@ class ConferencesViewModel(
     private val _effect = Channel<ConferencesContract.Effect>()
     val effect = _effect.receiveAsFlow()
     
-    init {
-        handleEvent(ConferencesContract.Event.LoadConferences)
-    }
+    private var hasLoadedData: Boolean
+        get() = savedStateHandle.get<Boolean>(KEY_HAS_LOADED) ?: false
+        set(value) {
+            savedStateHandle[KEY_HAS_LOADED] = value
+        }
     
     fun handleEvent(event: ConferencesContract.Event) {
         when (event) {
-            is ConferencesContract.Event.LoadConferences -> loadConferences()
+            is ConferencesContract.Event.LoadConferences -> {
+                if (shouldLoadConferences()) {
+                    loadConferences()
+                }
+            }
             is ConferencesContract.Event.Retry -> loadConferences()
             is ConferencesContract.Event.OnConferenceClick -> navigateToDetail(event.conferenceId)
         }
+    }
+    
+    private fun shouldLoadConferences(): Boolean {
+        val hasData = _state.value.conferences.isNotEmpty()
+        val isLoading = _state.value.isLoading
+        val hasError = _state.value.error != null
+        
+        return !hasData && !isLoading && !hasError
     }
     
     private fun loadConferences() {
@@ -47,6 +63,7 @@ class ConferencesViewModel(
                             error = null
                         )
                     }
+                    hasLoadedData = true
                 }
                 is Result.Error -> {
                     _state.update {
@@ -67,6 +84,10 @@ class ConferencesViewModel(
         viewModelScope.launch {
             _effect.send(ConferencesContract.Effect.NavigateToDetail(conferenceId))
         }
+    }
+    
+    companion object {
+        private const val KEY_HAS_LOADED = "has_loaded_conferences"
     }
 }
 

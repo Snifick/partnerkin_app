@@ -1,10 +1,11 @@
 package com.test.partnerkinapp.presentation.screens.conferences
 
+import androidx.compose.runtime.Immutable
 import com.test.partnerkinapp.data.model.ConferenceItem
 
-// MVI Contract
 object ConferencesContract {
     
+    @Immutable
     data class State(
         val isLoading: Boolean = false,
         val conferences: List<ConferenceItem> = emptyList(),

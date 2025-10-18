@@ -1,6 +1,7 @@
 package com.test.partnerkinapp.presentation.screens.detail
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -19,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,6 +46,8 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.test.partnerkinapp.R
 import com.test.partnerkinapp.data.model.ConferenceDetail
+import com.test.partnerkinapp.presentation.components.ErrorState
+import com.test.partnerkinapp.presentation.components.LoadingState
 import com.test.partnerkinapp.presentation.util.DateUtils
 import com.test.partnerkinapp.ui.theme.Background
 import com.test.partnerkinapp.ui.theme.ButtonBlue
@@ -110,34 +111,16 @@ fun ConferenceDetailScreen(
         ) {
             when {
                 state.isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
-                    }
+                    LoadingState()
                 }
                 
                 state.error != null -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            Text(
-                                text = state.error ?: stringResource(R.string.error_unknown),
-                                color = MaterialTheme.colorScheme.error
-                            )
-                            Button(onClick = {
-                                viewModel.handleEvent(ConferenceDetailContract.Event.Retry)
-                            }) {
-                                Text(stringResource(R.string.button_retry))
-                            }
+                    ErrorState(
+                        message = state.error,
+                        onRetry = {
+                            viewModel.handleEvent(ConferenceDetailContract.Event.Retry)
                         }
-                    }
+                    )
                 }
                 
                 state.conference != null -> {
@@ -165,18 +148,14 @@ private fun ConferenceDetailContent(
         ) {
             Text(
                 text = conference.type.name,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Normal,
-                color = TextPrimary,
-                lineHeight = 22.sp
+                style = MaterialTheme.typography.bodySmall,
+                color = TextPrimary
             )
             
             Text(
                 text = conference.name,
-                fontSize = 24.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = TextPrimary,
-                lineHeight = 29.sp
+                style = MaterialTheme.typography.headlineLarge,
+                color = TextPrimary
             )
         }
         
@@ -195,7 +174,8 @@ private fun ConferenceDetailContent(
         Spacer(modifier = Modifier.height(12.dp))
         
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.horizontalScroll(rememberScrollState())
         ) {
             conference.categories.forEach { category ->
                 Box(
@@ -209,10 +189,8 @@ private fun ConferenceDetailContent(
                 ) {
                     Text(
                         text = category.name,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = TextPrimary,
-                        lineHeight = 15.sp
+                        style = MaterialTheme.typography.labelLarge,
+                        color = TextPrimary
                     )
                 }
             }
@@ -235,10 +213,8 @@ private fun ConferenceDetailContent(
                 )
                 Text(
                     text = formatConferenceDate(conference),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = TextSecondary,
-                    lineHeight = 26.sp
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = TextSecondary
                 )
             }
             
@@ -258,10 +234,8 @@ private fun ConferenceDetailContent(
                     } else {
                         stringResource(R.string.format_online)
                     },
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = TextSecondary,
-                    lineHeight = 26.sp
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = TextSecondary
                 )
             }
         }
@@ -279,10 +253,8 @@ private fun ConferenceDetailContent(
             ) {
                 Text(
                     text = stringResource(R.string.button_register),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
                     color = Color.White,
-                    lineHeight = 22.sp,
                     modifier = Modifier.padding(vertical = 6.dp)
                 )
             }
@@ -292,10 +264,8 @@ private fun ConferenceDetailContent(
         
         Text(
             text = stringResource(R.string.related_events_title),
-            fontSize = 18.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = TextPrimary,
-            lineHeight = 25.sp
+            style = MaterialTheme.typography.headlineMedium,
+            color = TextPrimary
         )
         
         Spacer(modifier = Modifier.height(12.dp))
@@ -307,70 +277,56 @@ private fun ConferenceDetailContent(
         if (!conference.about.isNullOrEmpty()) {
             Text(
                 text = stringResource(R.string.about_event_title),
-                fontSize = 18.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = TextPrimary,
-                lineHeight = 25.sp
+                style = MaterialTheme.typography.headlineMedium,
+                color = TextPrimary
             )
             
             Spacer(modifier = Modifier.height(12.dp))
             
             Text(
                 text = conference.about,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Normal,
-                color = TextPrimary,
-                lineHeight = 24.sp
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextPrimary
             )
             
             Spacer(modifier = Modifier.height(24.dp))
             
             Text(
                 text = stringResource(R.string.key_opportunities_title, conference.name),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = TextPrimary,
-                lineHeight = 22.sp
+                style = MaterialTheme.typography.titleMedium,
+                color = TextPrimary
             )
             
             Spacer(modifier = Modifier.height(12.dp))
             
             Text(
                 text = stringResource(R.string.key_opportunities_text),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Normal,
-                color = TextPrimary,
-                lineHeight = 24.sp
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextPrimary
             )
             
             Spacer(modifier = Modifier.height(24.dp))
             
             Text(
                 text = stringResource(R.string.useful_for_title, conference.name),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = TextPrimary,
-                lineHeight = 22.sp
+                style = MaterialTheme.typography.titleMedium,
+                color = TextPrimary
             )
             
             Spacer(modifier = Modifier.height(12.dp))
             
             Text(
                 text = stringResource(R.string.useful_for_text),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Normal,
-                color = TextPrimary,
-                lineHeight = 24.sp
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextPrimary
             )
             
             Spacer(modifier = Modifier.height(24.dp))
             
             Text(
                 text = stringResource(R.string.invitation_text, conference.name),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Normal,
-                color = TextPrimary,
-                lineHeight = 24.sp
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextPrimary
             )
             
             Spacer(modifier = Modifier.height(24.dp))
@@ -439,20 +395,16 @@ private fun RelatedEventItem(
                 ) {
                     Text(
                         text = stringResource(R.string.badge_new),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = ButtonBlue,
-                        lineHeight = 15.sp
+                        style = MaterialTheme.typography.labelMedium,
+                        color = ButtonBlue
                     )
                 }
             }
             
             Text(
                 text = title,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = if (isNew) TextTertiary else TextSecondary,
-                lineHeight = 22.sp
+                style = MaterialTheme.typography.titleSmall,
+                color = if (isNew) TextTertiary else TextSecondary
             )
         }
         
@@ -473,9 +425,8 @@ private fun RelatedEventItem(
                     )
                     Text(
                         text = rating,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = TextSecondary.copy(alpha = 0.7f),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = TextSecondary.copy(alpha = 0.7f)
                     )
                 }
             }

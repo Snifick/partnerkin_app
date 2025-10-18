@@ -1,5 +1,6 @@
 package com.test.partnerkinapp.data.model
 
+import androidx.compose.runtime.Immutable
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -22,12 +23,14 @@ data class Pagination(
     @SerialName("current_page") val currentPage: Int
 )
 
+@Immutable
 @Serializable
 data class ConferenceItem(
     @SerialName("view_type") val viewType: Int,
     @SerialName("conference") val conference: Conference
 )
 
+@Immutable
 @Serializable
 data class Conference(
     @SerialName("id") val id: Int,
@@ -51,6 +54,7 @@ data class Conference(
     @SerialName("type") val type: ConferenceType
 )
 
+@Immutable
 @Serializable
 data class ImageData(
     @SerialName("id") val id: String,
@@ -61,6 +65,7 @@ data class ImageData(
     @SerialName("height") val height: Int
 )
 
+@Immutable
 @Serializable
 data class Category(
     @SerialName("id") val id: Int,
@@ -68,6 +73,7 @@ data class Category(
     @SerialName("url") val url: String
 )
 
+@Immutable
 @Serializable
 data class ConferenceType(
     @SerialName("id") val id: Int,

@@ -8,7 +8,7 @@ import com.test.partnerkinapp.domain.usecase.GetConferenceDetailUseCase
 import com.test.partnerkinapp.domain.usecase.GetConferencesUseCase
 import com.test.partnerkinapp.presentation.screens.conferences.ConferencesViewModel
 import com.test.partnerkinapp.presentation.screens.detail.ConferenceDetailViewModel
-import org.koin.androidx.viewmodel.dsl.viewModel
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val appModule = module {
@@ -20,7 +20,7 @@ val appModule = module {
     factory { GetConferencesUseCase(get()) }
     factory { GetConferenceDetailUseCase(get()) }
     
-    viewModel { ConferencesViewModel(get()) }
-    viewModel { ConferenceDetailViewModel(get()) }
+    viewModel { ConferencesViewModel(get(), get()) }
+    viewModel { ConferenceDetailViewModel(get(), get()) }
 }
 
